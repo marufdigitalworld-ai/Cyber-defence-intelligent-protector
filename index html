@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাইবার সিকিউরিটি ইন্টেলিজেন্ট শিল্ড প্রটেক্টর | PRO v4</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #070b14; --bg2: #0d1526; --card: #111c33; --border: #1e2d4a;
+      --text: #e2e8f0; --muted: #8fa3c4; --primary: #3b82f6; --cyan: #06b6d4;
+      --safe: #10b981; --warn: #f59e0b; --danger: #ef4444; --purple: #8b5cf6;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9; --bg2: #e2e8f0; --card: #ffffff; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --primary: #2563eb; --cyan: #0891b2;
+      --safe: #059669; --warn: #d97706; --danger: #dc2626; --purple: #7c3aed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 50px; line-height: 1.5; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    header {
+      position: sticky; top: 0; z-index: 60; background: var(--bg2);
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; font-size: 1.2rem;
+    }
+    .badge-pro { background: linear-gradient(90deg, var(--cyan), var(--primary)); color: #fff; font-size: 0.65rem; padding: 2px 7px; border-radius: 99px; font-weight: 700; margin-left: 4px; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    nav {
+      display: flex; overflow-x: auto; gap: 6px; padding: 10px 14px;
+      background: var(--bg2); border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav button {
+      white-space: nowrap; background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    nav button.active { background: rgba(59,130,246,0.16); color: var(--primary); border-color: var(--primary); }
+
+    main { max-width: 1160px; margin: 18px auto; padding: 0 14px; }
+    .panel { display: none; animation: fadeIn .2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 1.18rem; margin-bottom: 6px; }
+    .desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+
+    input, textarea, select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 12px; font-size: 0.92rem; margin-bottom: 10px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); }
+    textarea { min-height: 110px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    button.btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 9px;
+      padding: 9px 14px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    button.btn-sec { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    button.btn-danger { background: var(--danger); color: #fff; border: none; border-radius: 9px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+    button.btn-safe { background: var(--safe); color: #fff; border: none; border-radius: 9px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+    .stat .num { font-size: 1.55rem; font-weight: 700; color: var(--primary); }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; }
+    .p-safe { background: rgba(16,185,129,0.16); color: var(--safe); border: 1px solid rgba(16,185,129,0.35); }
+    .p-warn { background: rgba(245,158,11,0.16); color: var(--warn); border: 1px solid rgba(245,158,11,0.35); }
+    .p-danger { background: rgba(239,68,68,0.16); color: var(--danger); border: 1px solid rgba(239,68,68,0.35); }
+    .p-info { background: rgba(59,130,246,0.16); color: var(--primary); border: 1px solid rgba(59,130,246,0.35); }
+
+    .auth-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .auth-tabs button { background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.83rem; }
+    .auth-tabs button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .auth-box { display: none; }
+    .auth-box.active { display: block; }
+
+    .res-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; }
+    .finding { border-left: 3px solid var(--danger); background: rgba(239,68,68,0.06); padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 0.86rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); }
+    .scroll-x { overflow-x: auto; }
+    .toast { position: fixed; bottom: 18px; right: 18px; background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.86rem; display: none; z-index: 99; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🛡️</div>
+    <div>
+      <div style="font-weight:700;font-size:1.02rem;">সাইবার সিকিউরিটি ইন্টেলিজেন্ট শিল্ড প্রটেক্টর <span class="badge-pro">PRO v4</span></div>
+      <div style="font-size:0.72rem;color:var(--muted);" id="sessionBanner">সেশন: Guest / লগইন করা হয়নি</div>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button class="btn btn-sec" style="padding:6px 10px;" onclick="goTab('auth')">🔐 লগইন</button>
+    <button class="btn btn-sec" style="padding:6px 10px;" onclick="goTab('admin')">👑 অ্যাডমিন</button>
+    <button class="btn btn-danger" style="padding:6px 10px;" id="panicLockBtn">🔒 লক</button>
+    <button class="btn btn-sec" style="padding:6px 10px;" id="themeBtn">☀️</button>
+  </div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-tab="auth">লগইন ও অ্যাকাউন্ট</button>
+  <button data-tab="dash">ড্যাশবোর্ড</button>
+  <button data-tab="vault">পাসওয়ার্ড ম্যানেজার</button>
+  <button data-tab="admin">অ্যাডমিন ডাটা সার্ভার</button>
+  <button data-tab="malware">ম্যালওয়্যার স্ক্যানার</button>
+  <button data-tab="tools">হ্যাকিং টুলস (১২০+)</button>
+  <button data-tab="phish">ফিশিং চেক</button>
+  <button data-tab="logs">SSH / Web লগ</button>
+  <button data-tab="code">কোড অডিট</button>
+</nav>
+
+<main>
+  <!-- 1. AUTH PANEL -->
+  <section id="auth" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🔐 অ্যাডভান্সড লগইন প্যানেল</h2>
+        <p class="desc">ইমেইল/পাসওয়ার্ড, লোকাল PIN, ফোন OTP, Google/Facebook ডেমো বা Guest হিসেবে প্রবেশ করুন।</p>
+
+        <div class="auth-tabs" id="authTabs">
+          <button class="active" data-auth="login">লগইন</button>
+          <button data-auth="register">ক্রিয়েট অ্যাকাউন্ট</button>
+          <button data-auth="pin">লোকাল PIN</button>
+          <button data-auth="otp">ফোন OTP</button>
+          <button data-auth="social">Google / Facebook</button>
+          <button data-auth="guest">গেস্ট</button>
+        </div>
+
+        <div id="auth-login" class="auth-box active">
+          <input type="email" id="loginEmail" placeholder="ইমেইল ঠিকানা" />
+          <input type="password" id="loginPass" placeholder="পাসওয়ার্ড" />
+          <button class="btn" id="doLoginBtn">সিকিউর লগইন</button>
+        </div>
+
+        <div id="auth-register" class="auth-box">
+          <input type="text" id="regName" placeholder="পূর্ণ নাম" />
+          <input type="email" id="regEmail" placeholder="ইমেইল ঠিকানা" />
+          <input type="password" id="regPass" placeholder="শক্তিশালী পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)" />
+          <input type="password" id="regPin" maxlength="8" placeholder="ঐচ্ছিক লোকাল PIN (৪–৮ ডিজিট)" />
+          <button class="btn btn-safe" id="doRegBtn">অ্যাকাউন্ট তৈরি করুন</button>
+        </div>
+
+        <div id="auth-pin" class="auth-box">
+          <input type="email" id="pinEmail" placeholder="অ্যাকাউন্টের ইমেইল" />
+          <input type="password" id="pinCode" maxlength="8" placeholder="লোকাল PIN লিখুন" />
+          <div class="btn-row">
+            <button class="btn" id="doPinLoginBtn">PIN দিয়ে লগইন</button>
+            <button class="btn btn-sec" id="setPinBtn">নতুন PIN সেট/আপডেট</button>
+          </div>
+        </div>
+
+        <div id="auth-otp" class="auth-box">
+          <input type="tel" id="otpPhone" placeholder="+8801XXXXXXXXX" />
+          <div class="btn-row">
+            <button class="btn btn-sec" id="sendOtpBtn">OTP পাঠান (ডেমো)</button>
+          </div>
+          <input type="text" id="otpCode" maxlength="6" placeholder="৬ ডিজিটের OTP লিখুন" />
+          <button class="btn btn-safe" id="verifyOtpBtn">OTP ভেরিফাই ও লগইন</button>
+          <div id="otpPreview" class="desc" style="margin-top:6px;"></div>
+        </div>
+
+        <div id="auth-social" class="auth-box">
+          <input type="email" id="socialEmail" placeholder="Google/Facebook অ্যাকাউন্ট ইমেইল" />
+          <div class="btn-row">
+            <button class="btn" id="googleDemoBtn">🔵 Continue with Google (Demo)</button>
+            <button class="btn btn-sec" id="fbDemoBtn">📘 Continue with Facebook (Demo)</button>
+          </div>
+        </div>
+
+        <div id="auth-guest" class="auth-box">
+          <p class="desc">গেস্ট মোডে স্ক্যান টুল ব্যবহার করা যাবে, তবে পাসওয়ার্ড ভল্ট ও অ্যাডমিন সার্ভার সীমাবদ্ধ।</p>
+          <button class="btn btn-sec" id="guestBtn">গেস্ট অ্যাকাউন্টে প্রবেশ</button>
+        </div>
+
+        <div id="authStatusMsg" class="res-box" style="margin-top:12px;font-size:0.86rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ সিকিউরিটি পলিসি ও সেশন কন্ট্রোল</h2>
+        <div class="res-box" style="font-size:0.86rem;">
+          • <b>Brute-Force Guard:</b> ৫ বার ভুল চেষ্টা করলে ৫ মিনিট লক।<br>
+          • <b>Hash Storage:</b> পাসওয়ার্ড ও PIN লোকাল সার্ভারে SHA-256 হ্যাশ হিসেবে থাকে।<br>
+          • <b>Auto-Lock:</b> ৩০ মিনিট নিষ্ক্রিয় থাকলে সেশন লক হয়।<br>
+          • <b>Logout:</b> বর্তমান সেশন নিরাপদে শেষ করুন।
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-danger" id="logoutBtn">লগআউট</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DASHBOARD -->
+  <section id="dash" class="panel">
+    <div class="grid-4">
+      <div class="stat"><div class="num" id="stUsers">0</div><div class="lbl">রেজিস্টার্ড ইউজার</div></div>
+      <div class="stat"><div class="num" style="color:var(--cyan)" id="stLogs">0</div><div class="lbl">লগইন ডাটা রেকর্ড</div></div>
+      <div class="stat"><div class="num" style="color:var(--safe)" id="stVault">0</div><div class="lbl">ভল্ট এন্ট্রি</div></div>
+      <div class="stat"><div class="num" style="color:var(--warn)" id="stLocks">0</div><div class="lbl">লকআউট ইভেন্ট</div></div>
+    </div>
+    <div class="card">
+      <h2>দ্রুত নেভিগেশন</h2>
+      <div class="btn-row">
+        <button class="btn" onclick="goTab('vault')">🔑 পাসওয়ার্ড ম্যানেজার</button>
+        <button class="btn btn-sec" onclick="goTab('admin')">👑 অ্যাডমিন ডাটা সার্ভার</button>
+        <button class="btn btn-sec" onclick="goTab('malware')">🦠 ম্যালওয়্যার স্ক্যানার</button>
+        <button class="btn btn-sec" onclick="goTab('tools')">🧰 হ্যাকিং টুলস (১২০+)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PASSWORD MANAGER -->
+  <section id="vault" class="panel">
+    <div class="card">
+      <h2>🔑 পাসওয়ার্ড ম্যানেজমেন্ট (লোকাল ডাটা সার্ভার)</h2>
+      <p class="desc">সাইট, ইউজারনেম ও পাসওয়ার্ড সংরক্ষণ করুন। (লগইন করা ইউজারের সেশনে সংরক্ষিত হয়)</p>
+      <div class="grid-2">
+        <input type="text" id="vSite" placeholder="ওয়েবসাইট বা অ্যাপ (যেমন: github.com)" />
+        <input type="text" id="vUser" placeholder="ইউজারনেম বা ইমেইল" />
+      </div>
+      <input type="text" id="vPass" placeholder="পাসওয়ার্ড" />
+      <div class="btn-row">
+        <button class="btn btn-safe" id="vSaveBtn">ভল্টে সেভ করুন</button>
+        <button class="btn btn-sec" id="vGenBtn">২৪-অক্ষরের পাসওয়ার্ড তৈরি</button>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>সাইট</th><th>ইউজার</th><th>পাসওয়ার্ড</th><th>অ্যাকশন</th></tr></thead>
+          <tbody id="vaultBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ADMIN DATA SERVER -->
+  <section id="admin" class="panel">
+    <div class="card">
+      <h2>👑 অ্যাডমিন এক্সেস ও লগইন ডাটা সার্ভার</h2>
+      <p class="desc">কোন কোন ইউজার কোন মেথডে, কোন ডিভাইস থেকে এবং কখন লগইন করেছে তা এখানে দেখা যায়। ডিফল্ট পাসকোড: <span class="mono">ADMIN-SHIELD-2026</span></p>
+      <div id="adminGate">
+        <input type="password" id="adminPassIn" placeholder="অ্যাডমিন পাসকোড লিখুন" />
+        <button class="btn" id="adminUnlockBtn">অ্যাডমিন কনসোল খুলুন</button>
+      </div>
+      <div id="adminConsole" style="display:none;">
+        <div class="btn-row">
+          <button class="btn btn-sec" id="exportServerJsonBtn">ডাটা সার্ভার JSON এক্সপোর্ট</button>
+          <button class="btn btn-sec" id="exportLoginCsvBtn">লগইন লগ CSV</button>
+          <button class="btn btn-danger" id="clearLoginLogsBtn">লগইন লগ ক্লিয়ার</button>
+          <button class="btn btn-sec" id="adminLockBtn">অ্যাডমিন লক</button>
+        </div>
+        <h3 style="font-size:1rem;margin:10px 0 6px;">রেজিস্টার্ড ইউজারসমূহ</h3>
+        <div class="scroll-x"><table><thead><tr><th>নাম</th><th>ইমেইল</th><th>মেথড</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div>
+        <h3 style="font-size:1rem;margin:14px 0 6px;">লাইভ লগইন অডিট রেকর্ড</h3>
+        <div class="scroll-x"><table><thead><tr><th>সময়</th><th>ইউজার</th><th>মেথড</th><th>ফলাফল</th><th>ডিভাইস / ব্রাউজার</th></tr></thead><tbody id="adminLogsBody"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MALWARE SCANNER -->
+  <section id="malware" class="panel">
+    <div class="card">
+      <h2>🦠 ম্যালওয়্যার ও স্ক্রিপ্ট স্ক্যানার</h2>
+      <textarea id="malIn" class="mono" placeholder="সন্দেহজনক স্ক্রিপ্ট বা পেলোড পেস্ট করুন..."></textarea>
+      <button class="btn" id="malScanBtn">স্ক্যান করুন</button>
+      <div id="malRes" class="res-box" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 6. HACKING TOOLS -->
+  <section id="tools" class="panel">
+    <div class="card">
+      <h2>🧰 হ্যাকিং টুলস ও ম্যালওয়্যার সিগনেচার</h2>
+      <input type="text" id="toolQ" placeholder="খুঁজুন (sqlmap, mimikatz, ransomware, keylogger...)" />
+      <div class="scroll-x"><table><thead><tr><th>নাম</th><th>ক্যাটাগরি</th><th>ঝুঁকি</th><th>প্রতিরোধ</th></tr></thead><tbody id="toolBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- 7. PHISHING -->
+  <section id="phish" class="panel">
+    <div class="card">
+      <h2>🎣 ফিশিং লিংক চেক</h2>
+      <input type="text" id="phIn" placeholder="https://example.com বা মেসেজ..." />
+      <button class="btn" id="phBtn">যাচাই করুন</button>
+      <div id="phRes" class="res-box" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 8. LOGS -->
+  <section id="logs" class="panel">
+    <div class="card">
+      <h2>📜 SSH / Web লগ বিশ্লেষক</h2>
+      <textarea id="lgIn" class="mono" placeholder="Failed password for root from 185.220.101.45 port 44322 ssh2"></textarea>
+      <button class="btn" id="lgBtn">বিশ্লেষণ করুন</button>
+      <div id="lgRes" class="res-box" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- 9. CODE AUDIT -->
+  <section id="code" class="panel">
+    <div class="card">
+      <h2>💻 কোড সিকিউরিটি অডিট</h2>
+      <textarea id="cdIn" class="mono" placeholder='const key = "12345"; el.innerHTML = x;'></textarea>
+      <button class="btn" id="cdBtn">অডিট করুন</button>
+      <div id="cdRes" class="res-box" style="display:none;"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function toast(m) {
+  const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block';
+  clearTimeout(window._t); window._t = setTimeout(() => t.style.display = 'none', 2300);
+}
+function goTab(id) {
+  document.querySelectorAll('#nav button, .panel').forEach(e => e.classList.remove('active'));
+  document.querySelector(`#nav button[data-tab="${id}"]`)?.classList.add('active');
+  document.getElementById(id)?.classList.add('active');
+  refreshDash();
+}
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => goTab(b.dataset.tab));
+document.getElementById('themeBtn').onclick = () => {
+  const d = document.documentElement;
+  const n = d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  d.setAttribute('data-theme', n);
+  document.getElementById('themeBtn').textContent = n === 'dark' ? '☀️' : '🌙';
+};
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Local Data Server keys
+const DB = {
+  users: 'csisp_v4_users',
+  logs: 'csisp_v4_logs',
+  vault: 'csisp_v4_vault',
+  locks: 'csisp_v4_locks',
+  session: 'csisp_v4_session'
+};
+const readDB = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(def)); } catch { return def; } };
+const writeDB = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+function recordLogin(user, method, status) {
+  const logs = readDB(DB.logs, []);
+  logs.unshift({
+    time: new Date().toLocaleString(),
+    user: user || 'unknown',
+    method,
+    status,
+    device: navigator.userAgent.slice(0, 75)
+  });
+  writeDB(DB.logs, logs.slice(0, 200));
+  if (status === 'LOCKED' || status === 'FAILED') {
+    const locks = readDB(DB.locks, []);
+    locks.unshift({ time: new Date().toLocaleString(), user, status });
+    writeDB(DB.locks, locks.slice(0, 100));
+  }
+  renderAdmin();
+  refreshDash();
+}
+
+function setSession(userObj) {
+  writeDB(DB.session, { ...userObj, at: Date.now() });
+  updateSessionBanner();
+  renderVault();
+}
+function getSession() {
+  const s = readDB(DB.session, null);
+  if (!s) return null;
+  if (Date.now() - s.at > 30 * 60 * 1000) { localStorage.removeItem(DB.session); return null; }
+  return s;
+}
+function updateSessionBanner() {
+  const s = getSession();
+  document.getElementById('sessionBanner').textContent = s
+    ? `সেশন: ${s.name} (${s.email}) • ${s.method}`
+    : 'সেশন: Guest / লগইন করা হয়নি';
+}
+updateSessionBanner();
+
+// Auth tabs
+document.querySelectorAll('#authTabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#authTabs button, .auth-box').forEach(e => e.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('auth-' + btn.dataset.auth).classList.add('active');
+  };
+});
+
+// Brute-force guard
+const failMap = {};
+function isLocked(key) {
+  const rec = failMap[key];
+  if (!rec) return false;
+  if (rec.until && Date.now() < rec.until) return true;
+  if (rec.until && Date.now() >= rec.until) delete failMap[key];
+  return false;
+}
+function noteFail(key, user, method) {
+  failMap[key] = failMap[key] || { count: 0 };
+  failMap[key].count++;
+  if (failMap[key].count >= 5) {
+    failMap[key].until = Date.now() + 5 * 60 * 1000;
+    recordLogin(user, method, 'LOCKED');
+    return '৫ বার ভুল চেষ্টার কারণে ৫ মিনিটের জন্য লক করা হয়েছে।';
+  }
+  recordLogin(user, method, 'FAILED');
+  return `ভুল তথ্য! বাকি চেষ্টা: ${5 - failMap[key].count}`;
+}
+
+function showAuthMsg(text, ok = true) {
+  const el = document.getElementById('authStatusMsg');
+  el.innerHTML = `<span class="pill ${ok ? 'p-safe' : 'p-danger'}">${esc(text)}</span>`;
+}
+
+// Register
+document.getElementById('doRegBtn').onclick = async () => {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('regPass').value;
+  const pin = document.getElementById('regPin').value.trim();
+  if (!name || !email || pass.length < 8) return showAuthMsg('নাম, ইমেইল এবং অন্তত ৮ অক্ষরের পাসওয়ার্ড দিন।', false);
+  const users = readDB(DB.users, []);
+  if (users.some(u => u.email === email)) return showAuthMsg('এই ইমেইলে ইতিমধ্যে অ্যাকাউন্ট আছে।', false);
+  const u = {
+    name, email,
+    passHash: await sha256(email + ':' + pass),
+    pinHash: pin ? await sha256(email + ':pin:' + pin) : null,
+    method: 'Email+Password',
+    status: 'Active'
+  };
+  users.push(u); writeDB(DB.users, users);
+  setSession({ name, email, method: 'Register' });
+  recordLogin(email, 'Register', 'SUCCESS');
+  showAuthMsg('অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে।', true);
+  renderAdmin();
+};
+
+// Email Login
+document.getElementById('doLoginBtn').onclick = async () => {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  if (isLocked(email)) return showAuthMsg('অ্যাকাউন্ট সাময়িক লক আছে।', false);
+  const users = readDB(DB.users, []);
+  const u = users.find(x => x.email === email);
+  if (!u || u.status === 'Suspended') return showAuthMsg(noteFail(email, email, 'Email'), false);
+  if (u.passHash !== await sha256(email + ':' + pass)) return showAuthMsg(noteFail(email, email, 'Email'), false);
+  delete failMap[email];
+  setSession({ name: u.name, email: u.email, method: 'Email+Password' });
+  recordLogin(email, 'Email+Password', 'SUCCESS');
+  showAuthMsg('সফলভাবে লগইন হয়েছে।', true);
+};
+
+// PIN Set & Login
+document.getElementById('setPinBtn').onclick = async () => {
+  const email = document.getElementById('pinEmail').value.trim().toLowerCase();
+  const pin = document.getElementById('pinCode').value.trim();
+  if (!email || !/^\d{4,8}$/.test(pin)) return showAuthMsg('ইমেইল এবং ৪–৮ ডিজিটের PIN দিন।', false);
+  const users = readDB(DB.users, []);
+  const u = users.find(x => x.email === email);
+  if (!u) return showAuthMsg('আগে অ্যাকাউন্ট তৈরি করুন।', false);
+  u.pinHash = await sha256(email + ':pin:' + pin);
+  writeDB(DB.users, users);
+  showAuthMsg('লোকাল PIN সেট হয়েছে।', true);
+};
+document.getElementById('doPinLoginBtn').onclick = async () => {
+  const email = document.getElementById('pinEmail').value.trim().toLowerCase();
+  const pin = document.getElementById('pinCode').value.trim();
+  if (isLocked('pin:' + email)) return showAuthMsg('PIN লক আছে।', false);
+  const users = readDB(DB.users, []);
+  const u = users.find(x => x.email === email);
+  if (!u || !u.pinHash || u.status === 'Suspended' || u.pinHash !== await sha256(email + ':pin:' + pin)) {
+    return showAuthMsg(noteFail('pin:' + email, email, 'Local PIN'), false);
+  }
+  setSession({ name: u.name, email: u.email, method: 'Local PIN' });
+  recordLogin(email, 'Local PIN', 'SUCCESS');
+  showAuthMsg('PIN লগইন সফল।', true);
+};
+
+// Phone OTP (Demo)
+let pendingOtp = null;
+document.getElementById('sendOtpBtn').onclick = () => {
+  const phone = document.getElementById('otpPhone').value.trim();
+  if (phone.length < 8) return showAuthMsg('সঠিক ফোন নম্বর দিন।', false);
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  pendingOtp = { phone, code, exp: Date.now() + 120000 };
+  document.getElementById('otpPreview').textContent = `ডেমো OTP (প্রোডাকশনে SMS গেটওয়ে লাগবে): ${code}`;
+  toast('ডেমো OTP তৈরি হয়েছে');
+};
+document.getElementById('verifyOtpBtn').onclick = () => {
+  const code = document.getElementById('otpCode').value.trim();
+  if (!pendingOtp || Date.now() > pendingOtp.exp || code !== pendingOtp.code) {
+    recordLogin(pendingOtp?.phone || 'phone', 'Phone OTP', 'FAILED');
+    return showAuthMsg('OTP ভুল বা মেয়াদ শেষ।', false);
+  }
+  setSession({ name: 'Phone User', email: pendingOtp.phone, method: 'Phone OTP' });
+  recordLogin(pendingOtp.phone, 'Phone OTP', 'SUCCESS');
+  showAuthMsg('ফোন OTP লগইন সফল।', true);
+};
+
+// Google / Facebook Demo
+function socialLogin(provider) {
+  const email = (document.getElementById('socialEmail').value.trim() || `user@${provider.toLowerCase()}.demo`).toLowerCase();
+  const users = readDB(DB.users, []);
+  if (!users.some(u => u.email === email)) {
+    users.push({ name: provider + ' User', email, passHash: null, pinHash: null, method: provider + ' OAuth', status: 'Active' });
+    writeDB(DB.users, users);
+  }
+  setSession({ name: provider + ' User', email, method: provider + ' (Demo)' });
+  recordLogin(email, provider + ' OAuth', 'SUCCESS');
+  showAuthMsg(`${provider} ডেমো লগইন সফল।`, true);
+  renderAdmin();
+}
+document.getElementById('googleDemoBtn').onclick = () => socialLogin('Google');
+document.getElementById('fbDemoBtn').onclick = () => socialLogin('Facebook');
+
+// Guest & Logout & Panic Lock
+document.getElementById('guestBtn').onclick = () => {
+  const gid = 'guest-' + Math.floor(1000 + Math.random() * 9000);
+  setSession({ name: 'Guest', email: gid, method: 'Guest' });
+  recordLogin(gid, 'Guest', 'SUCCESS');
+  showAuthMsg('গেস্ট সেশন চালু হয়েছে।', true);
+};
+document.getElementById('logoutBtn').onclick = () => {
+  const s = getSession();
+  if (s) recordLogin(s.email, s.method, 'LOGOUT');
+  localStorage.removeItem(DB.session);
+  updateSessionBanner();
+  showAuthMsg('লগআউট সম্পন্ন হয়েছে।', true);
+};
+document.getElementById('panicLockBtn').onclick = () => {
+  localStorage.removeItem(DB.session);
+  adminUnlocked = false;
+  document.getElementById('adminConsole').style.display = 'none';
+  document.getElementById('adminGate').style.display = 'block';
+  updateSessionBanner();
+  goTab('auth');
+  toast('সিস্টেম লক করা হয়েছে');
+};
+
+// Password Vault
+function renderVault() {
+  const s = getSession();
+  const all = readDB(DB.vault, {});
+  const key = s ? s.email : 'guest_local';
+  const list = all[key] || [];
+  document.getElementById('vaultBody').innerHTML = list.map((item, i) => `
+    <tr>
+      <td><b>${esc(item.site)}</b></td>
+      <td class="mono">${esc(item.user)}</td>
+      <td class="mono">${esc(item.pass)}</td>
+      <td><button class="btn btn-danger" style="padding:4px 8px;font-size:0.76rem;" onclick="delVault(${i})">মুছুন</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" style="color:var(--muted)">কোনো এন্ট্রি নেই।</td></tr>';
+}
+window.delVault = i => {
+  const s = getSession(); const key = s ? s.email : 'guest_local';
+  const all = readDB(DB.vault, {});
+  (all[key] || []).splice(i, 1);
+  writeDB(DB.vault, all); renderVault(); refreshDash();
+};
+document.getElementById('vSaveBtn').onclick = () => {
+  const site = document.getElementById('vSite').value.trim();
+  const user = document.getElementById('vUser').value.trim();
+  const pass = document.getElementById('vPass').value;
+  if (!site || !user || !pass) return toast('সব ঘর পূরণ করুন');
+  const s = getSession(); const key = s ? s.email : 'guest_local';
+  const all = readDB(DB.vault, {});
+  all[key] = all[key] || [];
+  all[key].unshift({ site, user, pass });
+  writeDB(DB.vault, all);
+  document.getElementById('vSite').value = document.getElementById('vUser').value = document.getElementById('vPass').value = '';
+  renderVault(); refreshDash(); toast('ভল্টে সেভ হয়েছে');
+};
+document.getElementById('vGenBtn').onclick = () => {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*';
+  const arr = new Uint32Array(24); crypto.getRandomValues(arr);
+  document.getElementById('vPass').value = Array.from(arr, x => chars[x % chars.length]).join('');
+};
+renderVault();
+
+// Admin Data Server
+let adminUnlocked = false;
+const ADMIN_PASSCODE = 'ADMIN-SHIELD-2026';
+document.getElementById('adminUnlockBtn').onclick = () => {
+  if (document.getElementById('adminPassIn').value !== ADMIN_PASSCODE) {
+    recordLogin('admin-console', 'Admin Passcode', 'FAILED');
+    return toast('ভুল অ্যাডমিন পাসকোড');
+  }
+  adminUnlocked = true;
+  document.getElementById('adminGate').style.display = 'none';
+  document.getElementById('adminConsole').style.display = 'block';
+  recordLogin('admin-console', 'Admin Passcode', 'SUCCESS');
+  renderAdmin();
+};
+document.getElementById('adminLockBtn').onclick = () => {
+  adminUnlocked = false;
+  document.getElementById('adminConsole').style.display = 'none';
+  document.getElementById('adminGate').style.display = 'block';
+};
+function renderAdmin() {
+  if (!adminUnlocked) return;
+  const users = readDB(DB.users, []);
+  const logs = readDB(DB.logs, []);
+  document.getElementById('adminUsersBody').innerHTML = users.map((u, idx) => `
+    <tr>
+      <td>${esc(u.name)}</td><td class="mono">${esc(u.email)}</td><td>${esc(u.method)}</td>
+      <td><span class="pill ${u.status === 'Active' ? 'p-safe' : 'p-danger'}">${esc(u.status)}</span></td>
+      <td><button class="btn btn-sec" style="padding:3px 8px;font-size:0.74rem;" onclick="toggleUser(${idx})">স্ট্যাটাস বদল</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="color:var(--muted)">কোনো ইউজার নেই।</td></tr>';
+  document.getElementById('adminLogsBody').innerHTML = logs.map(l => `
+    <tr>
+      <td class="mono">${esc(l.time)}</td><td class="mono">${esc(l.user)}</td><td>${esc(l.method)}</td>
+      <td><span class="pill ${l.status === 'SUCCESS' ? 'p-safe' : l.status === 'LOGOUT' ? 'p-info' : 'p-danger'}">${esc(l.status)}</span></td>
+      <td class="mono" style="font-size:0.72rem;">${esc(l.device)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="color:var(--muted)">কোনো লগ নেই।</td></tr>';
+}
+window.toggleUser = idx => {
+  const users = readDB(DB.users, []);
+  if (!users[idx]) return;
+  users[idx].status = users[idx].status === 'Active' ? 'Suspended' : 'Active';
+  writeDB(DB.users, users); renderAdmin();
+};
+document.getElementById('clearLoginLogsBtn').onclick = () => { writeDB(DB.logs, []); renderAdmin(); refreshDash(); };
+document.getElementById('exportServerJsonBtn').onclick = () => {
+  const data = { users: readDB(DB.users, []), logs: readDB(DB.logs, []), locks: readDB(DB.locks, []) };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = 'shield-data-server.json'; a.click();
+};
+document.getElementById('exportLoginCsvBtn').onclick = () => {
+  const logs = readDB(DB.logs, []);
+  const csv = 'Time,User,Method,Status\n' + logs.map(l => `"${l.time}","${l.user}","${l.method}","${l.status}"`).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'login-audit.csv'; a.click();
+};
+
+function refreshDash() {
+  document.getElementById('stUsers').textContent = readDB(DB.users, []).length;
+  document.getElementById('stLogs').textContent = readDB(DB.logs, []).length;
+  const vault = readDB(DB.vault, {});
+  document.getElementById('stVault').textContent = Object.values(vault).reduce((a, b) => a + b.length, 0);
+  document.getElementById('stLocks').textContent = readDB(DB.locks, []).length;
+}
+refreshDash();
+
+// Threat Library & Scanners
+const TOOLS = [
+  ['WannaCry', 'Malware', 'Critical', /wannacry|wcry/i, 'SMBv1 বন্ধ ও ব্যাকআপ রাখুন'],
+  ['Emotet', 'Malware', 'Critical', /emotet|docm/i, 'Office ম্যাক্রো বন্ধ রাখুন'],
+  ['AgentTesla', 'Malware', 'Critical', /agenttesla|keylog/i, 'EDR ও 2FA ব্যবহার করুন'],
+  ['Mimikatz', 'HackingTool', 'Critical', /mimikatz|sekurlsa/i, 'LSASS Protection চালু রাখুন'],
+  ['sqlmap', 'HackingTool', 'High', /sqlmap/i, 'Prepared Statement ও WAF দিন'],
+  ['Metasploit', 'HackingTool', 'Critical', /metasploit|meterpreter/i, 'OS ও সার্ভিস প্যাচ করুন'],
+  ['Nmap', 'HackingTool', 'Medium', /nmap|masscan/i, 'অপ্রয়োজনীয় পোর্ট বন্ধ রাখুন'],
+  ['XMRig Miner', 'Malware', 'High', /xmrig|stratum\+tcp/i, 'CPU মনিটর ও ব্লক লিস্ট দিন'],
+  ['Reverse Shell', 'Malware', 'Critical', /\/dev\/tcp|bash\s+-i|nc\s+-e/i, 'Egress ফায়ারওয়াল নিয়ন্ত্রণ করুন'],
+  ['SQLi UNION', 'WebAttack', 'Critical', /union\s+(all\s+)?select/i, 'ইনপুট স্যানিটাইজ করুন']
+];
+function renderTools() {
+  const q = document.getElementById('toolQ').value.toLowerCase().trim();
+  document.getElementById('toolBody').innerHTML = TOOLS.filter(t => !q || t.join(' ').toLowerCase().includes(q))
+    .map(t => `<tr><td><b>${esc(t[0])}</b></td><td><span class="pill p-info">${esc(t[1])}</span></td><td><span class="pill ${t[2]==='Critical'?'p-danger':'p-warn'}">${esc(t[2])}</span></td><td style="color:var(--muted)">${esc(t[3])}</td></tr>`).join('');
+}
+document.getElementById('toolQ').oninput = renderTools; renderTools();
+
+document.getElementById('malScanBtn').onclick = () => {
+  const v = document.getElementById('malIn').value;
+  const hits = TOOLS.filter(t => t[3].test(v));
+  const box = document.getElementById('malRes'); box.style.display = 'block';
+  box.innerHTML = hits.length ? hits.map(h => `<div class="finding"><b>${esc(h[0])}</b> (${esc(h[2])}) — ${esc(h[3])}</div>`).join('') : '<span class="pill p-safe">কোনো পরিচিত সিগনেচার মেলেনি</span>';
+};
+document.getElementById('phBtn').onclick = () => {
+  const v = document.getElementById('phIn').value.trim();
+  let s = 0;
+  if (/http:\/\//i.test(v)) s += 25;
+  if (/(bkash|nagad|otp|pin|verify|free|bonus)/i.test(v)) s += 40;
+  if (/\.(xyz|top|click|tk)/i.test(v)) s += 30;
+  const box = document.getElementById('phRes'); box.style.display = 'block';
+  box.innerHTML = `<span class="pill ${s>=50?'p-danger':s>=25?'p-warn':'p-safe'}">ঝুঁকি স্কোর: ${Math.min(100,s)}/100</span>`;
+};
+document.getElementById('lgBtn').onclick = () => {
+  const lines = document.getElementById('lgIn').value.split('\n').filter(Boolean);
+  const hits = lines.filter(l => /(failed password|union\s+select|<script|\.\.\/)/i.test(l));
+  const box = document.getElementById('lgRes'); box.style.display = 'block';
+  box.innerHTML = `<span class="pill ${hits.length?'p-danger':'p-safe'}">মোট: ${lines.length} | সন্দেহজনক: ${hits.length}</span>`;
+};
+document.getElementById('cdBtn').onclick = () => {
+  const c = document.getElementById('cdIn').value;
+  const issues = [];
+  if (/(key|secret|password|token)\s*[:=]\s*['"`]/i.test(c)) issues.push('Hardcoded secret');
+  if (/(innerHTML|eval\()/i.test(c)) issues.push('XSS / eval ঝুঁকি');
+  const box = document.getElementById('cdRes'); box.style.display = 'block';
+  box.innerHTML = issues.length ? issues.map(i => `<div class="finding">${esc(i)}</div>`).join('') : '<span class="pill p-safe">নিরাপদ</span>';
+};
+</script>
+</body>
+</html>
